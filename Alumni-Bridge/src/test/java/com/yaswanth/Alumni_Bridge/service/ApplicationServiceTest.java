@@ -95,4 +95,39 @@ public class ApplicationServiceTest {
         assertEquals(1, list.size());
         assertEquals("Frontend Developer", list.get(0).getJob().getTitle());
     }
+
+    @Test
+    void testGetApplicationByResume_Found() {
+        application.setResume("uuid-resume.pdf");
+        when(applicationRepository.findByResumeFilename("uuid-resume.pdf")).thenReturn(List.of(application));
+
+        Application result = applicationService.getApplicationByResume("uuid-resume.pdf");
+
+        assertNotNull(result);
+        assertEquals(100L, result.getId());
+        assertEquals("uuid-resume.pdf", result.getResume());
+    }
+
+    @Test
+    void testGetApplicationByResume_NotFoundOrBlank() {
+        assertNull(applicationService.getApplicationByResume(null));
+        assertNull(applicationService.getApplicationByResume("   "));
+
+        when(applicationRepository.findByResumeFilename("missing.pdf")).thenReturn(List.of());
+        assertNull(applicationService.getApplicationByResume("missing.pdf"));
+    }
+
+    @Test
+    void testGetApplicationByResume_MultipleMatches_ReturnsNull() {
+        Application app1 = new Application();
+        app1.setId(101L);
+        Application app2 = new Application();
+        app2.setId(102L);
+
+        when(applicationRepository.findByResumeFilename("duplicate.pdf")).thenReturn(List.of(app1, app2));
+
+        Application result = applicationService.getApplicationByResume("duplicate.pdf");
+
+        assertNull(result);
+    }
 }
