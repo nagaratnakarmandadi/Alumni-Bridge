@@ -1,0 +1,20 @@
+
+services:
+  alumni-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: alumni-bridge:latest
+    container_name: alumni-bridge
+
+    ports:
+      - "8127:8127"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./uploads:/app/uploads
+
+    restart: unless-stopped
