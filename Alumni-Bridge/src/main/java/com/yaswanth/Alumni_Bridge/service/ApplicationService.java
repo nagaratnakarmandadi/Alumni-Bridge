@@ -57,6 +57,15 @@ public class ApplicationService {
 		return repo.findById(id).orElse(null);
 	}
 
+	public Application getApplicationByResume(String filename) {
+		if (filename == null || filename.isBlank()) return null;
+		List<Application> apps = repo.findByResumeFilename(filename);
+		if (apps.size() != 1) {
+			return null;
+		}
+		return apps.get(0);
+	}
+
 	public void updateStatus(Long applicationId, String status) {
 		Application app = getApplicationById(applicationId);
 		if (app != null) {

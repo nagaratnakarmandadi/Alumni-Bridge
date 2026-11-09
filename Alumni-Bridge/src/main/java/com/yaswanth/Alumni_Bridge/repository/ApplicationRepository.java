@@ -16,6 +16,9 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
 
     List<Application> findByJob(Job job);
 
+    @org.springframework.data.jpa.repository.Query("SELECT a FROM Application a WHERE a.resume = :resume OR a.resumeUrl = :resume")
+    List<Application> findByResumeFilename(@org.springframework.data.repository.query.Param("resume") String resume);
+
     void deleteByJob(Job job);
 
     void deleteByUser(User user);

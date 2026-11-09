@@ -32,3 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 /bin/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example

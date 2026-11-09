@@ -16,16 +16,26 @@ public class WebMvcConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(authInterceptor)
                 .addPathPatterns("/**")
-                .excludePathPatterns("/", "/login", "/register", "/logout", "/error", "/uploads/**", "/css/**", "/js/**", "/images/**");
+                .excludePathPatterns("/", "/login", "/register", "/logout", "/error", "/css/**", "/js/**", "/images/**");
     }
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:./uploads/");
+        // Narrowly scoped single-segment mapping for root-level profile images
+        // Excludes /uploads/resumes/** and nested paths from static resource serving
+        registry.addResourceHandler("/uploads/*")
+                .addResourceLocations("file:./uploads/", "file:./Alumni-Bridge/uploads/");
+
+        // Dedicated image assets mapping
+        registry.addResourceHandler("/uploads/images/**")
+                .addResourceLocations("file:./uploads/images/", "file:./Alumni-Bridge/uploads/images/", "classpath:/static/images/");
+
+        // Standard images mapping
         registry.addResourceHandler("/images/**")
                 .addResourceLocations("classpath:/static/images/", "file:./uploads/images/", "file:./Alumni-Bridge/uploads/images/");
+
+        // Catch-all strictly for static and public classpath resources (excludes uploads directory)
         registry.addResourceHandler("/**")
-                .addResourceLocations("file:./uploads/", "file:./Alumni-Bridge/uploads/", "classpath:/static/", "classpath:/public/");
+                .addResourceLocations("classpath:/static/", "classpath:/public/");
     }
 }
