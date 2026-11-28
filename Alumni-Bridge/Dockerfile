@@ -33,5 +33,6 @@ RUN mkdir -p /app/uploads/images /app/uploads/resumes
 # Application port
 EXPOSE 8127
 
-# Start Spring Boot
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Start Spring Boot with container-aware memory tuning and low-overhead SerialGC
+ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=70.0 -XX:+UseSerialGC -Xss512k -XX:+ExitOnOutOfMemoryError"
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]

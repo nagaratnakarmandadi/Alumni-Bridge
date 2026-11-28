@@ -13,6 +13,11 @@ Thumbs.db
 *.iml
 .vscode/
 
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
 # User uploads & runtime files
 uploads/
 Alumni-Bridge/uploads/*
