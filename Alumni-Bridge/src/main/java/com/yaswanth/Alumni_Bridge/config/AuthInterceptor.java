@@ -51,6 +51,8 @@ public class AuthInterceptor implements HandlerInterceptor {
             path.equals("/forgot-password") || path.equals("/reset-password") || path.equals("/verify-email") ||
             path.equals("/logout") || path.equals("/error") || path.startsWith("/actuator/") ||
             path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/images/") ||
+            path.equals("/robots.txt") || path.equals("/sitemap.xml") ||
+            (path.startsWith("/google") && path.endsWith(".html")) ||
             isPublicImageUpload(path)) {
             return true;
         }

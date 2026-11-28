@@ -51,7 +51,8 @@ public class AuthInterceptorTest {
             "/css/main.css", "/js/app.js", "/images/logo.png", "/images/default-avatar.svg",
             "/uploads/avatar.jpg", "/uploads/photo.jpeg", "/uploads/pic.png",
             "/uploads/graphic.webp", "/uploads/icon.svg", "/uploads/UPPER.PNG",
-            "/uploads/images/default-avatar.svg"
+            "/uploads/images/default-avatar.svg",
+            "/robots.txt", "/sitemap.xml", "/google67a108525c7cf5b8.html"
         };
 
         for (String path : publicPaths) {
