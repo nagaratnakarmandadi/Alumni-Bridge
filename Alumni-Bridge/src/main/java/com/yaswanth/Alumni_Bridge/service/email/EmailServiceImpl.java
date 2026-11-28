@@ -5,8 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,45 +12,39 @@ public class EmailServiceImpl implements EmailService {
 
     private static final Logger log = LoggerFactory.getLogger(EmailServiceImpl.class);
 
-    @Autowired(required = false)
-    private JavaMailSender mailSender;
+    private final BrevoEmailClient brevoEmailClient;
+    private final boolean isSecureProduction;
 
-    @Value("${spring.mail.host:}")
-    private String mailHost;
-
-    @Value("${spring.mail.username:}")
-    private String mailFrom;
-
-    @Value("${SESSION_COOKIE_SECURE:false}")
-    private boolean isSecureProduction;
+    @Autowired
+    public EmailServiceImpl(BrevoEmailClient brevoEmailClient,
+                            @Value("${SESSION_COOKIE_SECURE:false}") boolean isSecureProduction) {
+        this.brevoEmailClient = brevoEmailClient;
+        this.isSecureProduction = isSecureProduction;
+    }
 
     @Override
     public void sendVerificationEmail(User user, String token, String baseUrl) {
         String verificationUrl = baseUrl + "/verify-email?token=" + token;
 
-        if (isSmtpConfigured()) {
+        if (brevoEmailClient != null && brevoEmailClient.isConfigured()) {
             try {
-                SimpleMailMessage message = new SimpleMailMessage();
-                String sender = (mailFrom != null && !mailFrom.isBlank()) ? mailFrom : "noreply@alumnibridge.com";
-                message.setFrom(sender);
-                message.setTo(user.getEmail());
-                message.setSubject("Verify Your AlumniBridge Account");
-                message.setText("Hello " + user.getName() + ",\n\n"
-                        + "Welcome to AlumniBridge! Please click the link below to verify your email address:\n"
-                        + verificationUrl + "\n\n"
-                        + "Best regards,\nAlumniBridge Team");
-                mailSender.send(message);
+                brevoEmailClient.sendVerificationEmail(user, verificationUrl);
                 log.info("[EMAIL SERVICE] Verification email successfully sent to {}", user.getEmail());
                 return;
+            } catch (EmailDeliveryException e) {
+                log.error("[EMAIL SERVICE] Failed to deliver verification email to {}: {}", user.getEmail(), e.getMessage());
+                throw e;
             } catch (Exception e) {
-                log.error("[EMAIL SERVICE] Failed to send verification email to {}: {}", user.getEmail(), e.getMessage());
+                log.error("[EMAIL SERVICE] Unexpected error sending verification email to {}: {}", user.getEmail(), e.getMessage());
+                throw new EmailDeliveryException("Unexpected verification email delivery failure: " + e.getMessage(), e);
             }
         }
 
-        // Fallback / SMTP unconfigured handling
+        // Brevo API Key not configured
         if (isSecureProduction) {
-            // NEVER log secret tokens in production!
-            log.warn("[EMAIL SERVICE] Production SMTP is not configured. Verification email skipped for user ID: {}", user.getId());
+            // NEVER log secret tokens or reset links in production!
+            log.warn("[EMAIL SERVICE] Production Brevo API key is not configured. Verification email skipped for user ID: {}", user.getId());
+            throw new EmailDeliveryException("Brevo API key is not configured in production environment.");
         } else {
             // Development mode only: log link to console for local testing
             log.info("[EMAIL SERVICE - DEV ONLY] To: {} | Verification Link: {}", user.getEmail(), verificationUrl);
@@ -63,38 +55,28 @@ public class EmailServiceImpl implements EmailService {
     public void sendPasswordResetEmail(User user, String token, String baseUrl) {
         String resetUrl = baseUrl + "/reset-password?token=" + token;
 
-        if (isSmtpConfigured()) {
+        if (brevoEmailClient != null && brevoEmailClient.isConfigured()) {
             try {
-                SimpleMailMessage message = new SimpleMailMessage();
-                String sender = (mailFrom != null && !mailFrom.isBlank()) ? mailFrom : "noreply@alumnibridge.com";
-                message.setFrom(sender);
-                message.setTo(user.getEmail());
-                message.setSubject("Reset Your AlumniBridge Password");
-                message.setText("Hello " + user.getName() + ",\n\n"
-                        + "We received a request to reset your AlumniBridge password.\n"
-                        + "Please click the link below to set a new password (valid for 15 minutes):\n"
-                        + resetUrl + "\n\n"
-                        + "If you did not request this change, please ignore this email.\n\n"
-                        + "Best regards,\nAlumniBridge Team");
-                mailSender.send(message);
+                brevoEmailClient.sendPasswordResetEmail(user, resetUrl);
                 log.info("[EMAIL SERVICE] Password reset email successfully sent to {}", user.getEmail());
                 return;
+            } catch (EmailDeliveryException e) {
+                log.error("[EMAIL SERVICE] Failed to deliver password reset email to {}: {}", user.getEmail(), e.getMessage());
+                throw e;
             } catch (Exception e) {
-                log.error("[EMAIL SERVICE] Failed to send password reset email to {}: {}", user.getEmail(), e.getMessage());
+                log.error("[EMAIL SERVICE] Unexpected error sending password reset email to {}: {}", user.getEmail(), e.getMessage());
+                throw new EmailDeliveryException("Unexpected password reset email delivery failure: " + e.getMessage(), e);
             }
         }
 
-        // Fallback / SMTP unconfigured handling
+        // Brevo API Key not configured
         if (isSecureProduction) {
-            // NEVER log secret tokens in production!
-            log.warn("[EMAIL SERVICE] Production SMTP is not configured. Password reset email skipped for user ID: {}", user.getId());
+            // NEVER log secret tokens or reset links in production!
+            log.warn("[EMAIL SERVICE] Production Brevo API key is not configured. Password reset email skipped for user ID: {}", user.getId());
+            throw new EmailDeliveryException("Brevo API key is not configured in production environment.");
         } else {
             // Development mode only: log link to console for local testing
             log.info("[EMAIL SERVICE - DEV ONLY] To: {} | Password Reset Link: {}", user.getEmail(), resetUrl);
         }
-    }
-
-    private boolean isSmtpConfigured() {
-        return mailSender != null && mailHost != null && !mailHost.trim().isEmpty();
     }
 }

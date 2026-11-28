@@ -24,6 +24,7 @@ import com.yaswanth.Alumni_Bridge.entity.User;
 import com.yaswanth.Alumni_Bridge.repository.EmailVerificationTokenRepository;
 import com.yaswanth.Alumni_Bridge.repository.PasswordResetTokenRepository;
 import com.yaswanth.Alumni_Bridge.repository.UserRepository;
+import com.yaswanth.Alumni_Bridge.service.email.EmailDeliveryException;
 import com.yaswanth.Alumni_Bridge.service.email.EmailService;
 
 @ExtendWith(MockitoExtension.class)
@@ -143,5 +144,42 @@ public class AccountRecoveryServiceTest {
         assertTrue(validToken.getUsed());
         verify(userRepository, times(1)).save(sampleUser);
         verify(verifyTokenRepo, times(1)).save(validToken);
+    }
+
+    @Test
+    @DisplayName("initiateEmailVerification sends email and saves token on success")
+    void testInitiateEmailVerificationSuccess() {
+        recoveryService.initiateEmailVerification(sampleUser, "http://localhost:8127");
+
+        verify(verifyTokenRepo, times(1)).deleteByUser(sampleUser);
+        verify(verifyTokenRepo, times(1)).save(any(EmailVerificationToken.class));
+        verify(emailService, times(1)).sendVerificationEmail(eq(sampleUser), anyString(), eq("http://localhost:8127"));
+    }
+
+    @Test
+    @DisplayName("initiatePasswordReset preserves existing tokens when email delivery fails")
+    void testInitiatePasswordReset_DeliveryFails_PreservesExistingToken() {
+        when(userRepository.findByEmail("bob@example.com")).thenReturn(sampleUser);
+        doThrow(new EmailDeliveryException("Brevo API 401 Unauthorized"))
+                .when(emailService).sendPasswordResetEmail(any(User.class), anyString(), anyString());
+
+        assertDoesNotThrow(() -> recoveryService.initiatePasswordReset("bob@example.com", "http://localhost:8127"));
+
+        // Crucial safety guarantee: do NOT wipe out existing tokens or save orphan token
+        verify(resetTokenRepo, never()).deleteByUser(sampleUser);
+        verify(resetTokenRepo, never()).save(any(PasswordResetToken.class));
+    }
+
+    @Test
+    @DisplayName("initiateEmailVerification preserves existing tokens when email delivery fails")
+    void testInitiateEmailVerification_DeliveryFails_PreservesExistingToken() {
+        doThrow(new EmailDeliveryException("Brevo API 429 Rate Limit"))
+                .when(emailService).sendVerificationEmail(any(User.class), anyString(), anyString());
+
+        assertDoesNotThrow(() -> recoveryService.initiateEmailVerification(sampleUser, "http://localhost:8127"));
+
+        // Crucial safety guarantee: do NOT wipe out existing tokens or save orphan token
+        verify(verifyTokenRepo, never()).deleteByUser(sampleUser);
+        verify(verifyTokenRepo, never()).save(any(EmailVerificationToken.class));
     }
 }
