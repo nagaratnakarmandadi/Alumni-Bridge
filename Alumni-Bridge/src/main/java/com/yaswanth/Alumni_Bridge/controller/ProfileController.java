@@ -15,6 +15,8 @@ import com.yaswanth.Alumni_Bridge.entity.Profile;
 import com.yaswanth.Alumni_Bridge.entity.User;
 import com.yaswanth.Alumni_Bridge.service.ProfileService;
 import com.yaswanth.Alumni_Bridge.service.UserService;
+import com.yaswanth.Alumni_Bridge.service.storage.LocalStorageServiceImpl;
+import com.yaswanth.Alumni_Bridge.service.storage.StorageService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -26,6 +28,9 @@ public class ProfileController {
 
 	@Autowired
 	private UserService userService;
+
+	@Autowired
+	private StorageService storageService = new LocalStorageServiceImpl();
 
 	// VIEW PROFILE
 	@GetMapping("/profile")
@@ -106,15 +111,7 @@ public class ProfileController {
 				return "edit-profile";
 			}
 
-			String uploadDir = System.getProperty("user.dir") + "/uploads/";
-			File uploadPath = new File(uploadDir);
-			if (!uploadPath.exists()) {
-				uploadPath.mkdirs();
-			}
-
-			// Generate randomized UUID filename (prevents collisions & path traversal)
-			String fileName = UUID.randomUUID().toString() + "." + ext;
-			file.transferTo(new File(uploadPath, fileName));
+			String fileName = storageService.storeProfileImage(file, ext);
 
 			user.setProfileImage(fileName);
 			userService.updateUser(user);

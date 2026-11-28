@@ -3,6 +3,7 @@ package com.yaswanth.Alumni_Bridge.controller;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,7 +18,9 @@ import com.yaswanth.Alumni_Bridge.entity.Message;
 import com.yaswanth.Alumni_Bridge.entity.User;
 import com.yaswanth.Alumni_Bridge.service.MessageService;
 import com.yaswanth.Alumni_Bridge.service.UserService;
+import com.yaswanth.Alumni_Bridge.service.ratelimit.RateLimiterService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -30,6 +33,9 @@ public class MessageController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired(required = false)
+    private RateLimiterService rateLimiterService = new RateLimiterService();
 
     // INBOX (Grouped by conversation thread)
     @GetMapping("/messages")
@@ -79,10 +85,16 @@ public class MessageController {
     @PostMapping("/send-message")
     public String sendMessage(@RequestParam Long receiverId,
                               @RequestParam String content,
+                              HttpServletRequest request,
                               HttpSession session) {
         User sender = (User) session.getAttribute("loggedUser");
         if (sender == null) {
             return "redirect:/login";
+        }
+
+        String clientIp = request != null ? request.getRemoteAddr() : "unknown";
+        if (rateLimiterService != null && rateLimiterService.isMessageRateLimited(sender.getId(), clientIp)) {
+            return "redirect:/chat/" + receiverId + "?error=rate_limited";
         }
 
         User receiver = userService.getUserById(receiverId);
@@ -136,10 +148,16 @@ public class MessageController {
     @ResponseBody
     public ResponseEntity<?> sendMessageApi(@RequestParam Long receiverId,
                                             @RequestParam String content,
+                                            HttpServletRequest request,
                                             HttpSession session) {
         User sender = (User) session.getAttribute("loggedUser");
         if (sender == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Unauthorized");
+        }
+
+        String clientIp = request != null ? request.getRemoteAddr() : "unknown";
+        if (rateLimiterService != null && rateLimiterService.isMessageRateLimited(sender.getId(), clientIp)) {
+            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("error", "Message rate limit exceeded. Please wait a moment."));
         }
 
         if (content == null || content.trim().isEmpty()) {

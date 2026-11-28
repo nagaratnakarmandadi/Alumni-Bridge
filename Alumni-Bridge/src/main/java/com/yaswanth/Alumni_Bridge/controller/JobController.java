@@ -26,6 +26,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.yaswanth.Alumni_Bridge.entity.*;
 import com.yaswanth.Alumni_Bridge.service.*;
+import com.yaswanth.Alumni_Bridge.service.storage.LocalStorageServiceImpl;
+import com.yaswanth.Alumni_Bridge.service.storage.StorageService;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -37,6 +39,9 @@ public class JobController {
 
 	@Autowired
 	private ApplicationService appService;
+
+	@Autowired
+	private StorageService storageService = new LocalStorageServiceImpl();
 
 	// VIEW JOBS (Batch-preloads applied status to eliminate N+1 queries)
 	@GetMapping("/jobs")
@@ -187,11 +192,8 @@ public class JobController {
 
 	// HELPER: Safely delete uploaded file from disk if persistence fails
 	private void cleanupUploadedFile(File file) {
-		if (file != null && file.exists()) {
-			try {
-				file.delete();
-			} catch (Exception ignored) {
-			}
+		if (file != null) {
+			storageService.deleteFile(file);
 		}
 	}
 
@@ -244,15 +246,8 @@ public class JobController {
 			}
 
 			try {
-				String uploadDir = System.getProperty("user.dir") + "/uploads/resumes/";
-				File uploadPath = new File(uploadDir);
-				if (!uploadPath.exists()) {
-					uploadPath.mkdirs();
-				}
-
-				uploadedResumeName = UUID.randomUUID().toString() + "." + ext;
-				savedFile = new File(uploadPath, uploadedResumeName);
-				resumeFile.transferTo(savedFile);
+				uploadedResumeName = storageService.storeResume(resumeFile, ext);
+				savedFile = storageService.resolveResumeFile(uploadedResumeName);
 			} catch (Exception e) {
 				return "redirect:/jobs/" + jobId + "?error=upload_failed";
 			}
@@ -353,36 +348,7 @@ public class JobController {
 
 	// HELPER: Resolve resume file from disk safely with canonical path verification
 	private File resolveResumeFile(String fileName) {
-		if (fileName == null || fileName.isBlank() || fileName.contains("..") || fileName.contains("/") || fileName.contains("\\")) {
-			return null;
-		}
-
-		String[] baseDirs = {
-			"/app/uploads/resumes",
-			System.getProperty("user.dir") + "/uploads/resumes",
-			System.getProperty("user.dir") + "/Alumni-Bridge/uploads/resumes",
-			"./uploads/resumes",
-			"./Alumni-Bridge/uploads/resumes"
-		};
-
-		for (String dirPath : baseDirs) {
-			File baseDir = new File(dirPath);
-			if (!baseDir.exists() || !baseDir.isDirectory()) {
-				continue;
-			}
-			try {
-				File candidate = new File(baseDir, fileName);
-				Path canonicalCandidate = candidate.getCanonicalFile().toPath();
-				Path canonicalBaseDir = baseDir.getCanonicalFile().toPath();
-
-				if (canonicalCandidate.startsWith(canonicalBaseDir) && candidate.exists() && candidate.isFile()) {
-					return candidate;
-				}
-			} catch (Exception e) {
-				// Ignore and check next path
-			}
-		}
-		return null;
+		return storageService.resolveResumeFile(fileName);
 	}
 
 	// SECURE RESUME DOWNLOAD by filename

@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="_csrf" th:content="${_csrf != null ? _csrf.token : ''}">
+<meta name="_csrf_header" th:content="${_csrf != null ? _csrf.headerName : 'X-CSRF-TOKEN'}">
 <title>Chat | Alumni Bridge</title>
 
 <link
@@ -233,15 +235,27 @@ body {
 			chatAlert.classList.add('d-none');
 
 			try {
+				const csrfToken = document.querySelector('meta[name="_csrf"]')?.getAttribute('content')
+							   || chatForm.querySelector('input[name="_csrf"]')?.value;
+				const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content') || 'X-CSRF-TOKEN';
+
 				const params = new URLSearchParams();
 				params.append('receiverId', receiverId);
 				params.append('content', content);
+				if (csrfToken) {
+					params.append('_csrf', csrfToken);
+				}
+
+				const requestHeaders = {
+					'Content-Type': 'application/x-www-form-urlencoded'
+				};
+				if (csrfToken && csrfHeader) {
+					requestHeaders[csrfHeader] = csrfToken;
+				}
 
 				const response = await fetch('/api/messages/send', {
 					method: 'POST',
-					headers: {
-						'Content-Type': 'application/x-www-form-urlencoded'
-					},
+					headers: requestHeaders,
 					body: params
 				});
 
