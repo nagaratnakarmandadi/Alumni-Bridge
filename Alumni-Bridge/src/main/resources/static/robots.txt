@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /register
+Allow: /about
+Allow: /forgot-password
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /chat/
+Disallow: /messages
+Disallow: /api/
+
+Sitemap: https://alumni-bridge-production.up.railway.app/sitemap.xml
