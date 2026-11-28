@@ -48,7 +48,8 @@ public class AuthInterceptor implements HandlerInterceptor {
 
         // Allow public static resources and auth endpoints (resumes and non-image uploads require authentication)
         if (path.equals("/") || path.equals("/login") || path.equals("/register") || 
-            path.equals("/logout") || path.equals("/error") || 
+            path.equals("/forgot-password") || path.equals("/reset-password") || path.equals("/verify-email") ||
+            path.equals("/logout") || path.equals("/error") || path.startsWith("/actuator/") ||
             path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/images/") ||
             isPublicImageUpload(path)) {
             return true;

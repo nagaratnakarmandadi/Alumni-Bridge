@@ -35,4 +35,7 @@ public class User {
 
 	@Column(nullable = false)
 	private Boolean blocked = false;
+
+	@Column(name = "email_verified", nullable = false)
+	private Boolean emailVerified = true;
 }
