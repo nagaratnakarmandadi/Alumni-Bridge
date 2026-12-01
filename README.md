@@ -26,13 +26,13 @@ A modern <b>Spring Boot</b> web application designed to bridge the gap between s
 
 ### 👨‍💻 Developed By
 
-## **Gurindapalli Yaswanth Varma**
+## **Mandadi Nagaratnakar**
 
 ### Java Full Stack Developer
 
-📧 **Email:** yashvarmagurindapalli@gmail.com
+📧 **Email:** nagaratnakarmandadi@gmail.com
 
-🔗 **GitHub:** https://github.com/Yash8127
+🔗 **GitHub:** https://github.com/nagaratnakarmandadi
 
 </div>
 
@@ -741,7 +741,7 @@ If you have ideas for improving AlumniBridge:
 
 # 👨‍💻 About the Developer
 
-## Gurindapalli Yaswanth Varma
+## Mandadi Nagaratnakar
 
 **Java Full Stack Developer**
 
@@ -762,19 +762,19 @@ Passionate about building scalable, secure, and user-friendly web applications u
 
 📧 **Email**
 
-yashvarmagurindapalli@gmail.com
+nagaratnakarmandadi@gmail.com
 
 ---
 
 💻 **GitHub**
 
-https://github.com/Yash8127
+https://github.com/nagaratnakarmandadi
 
 ---
 
 💼 **LinkedIn**
 
-https://www.linkedin.com/in/yaswanth-gurindapalli-87734625b/
+https://www.linkedin.com/in/nagaratnakar-mandadi/
 
 ---
 
