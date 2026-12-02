@@ -9,14 +9,21 @@ A modern <b>Spring Boot</b> web application designed to bridge the gap between s
 </p>
 
 <p>
+🌐 <b>Live Demo:</b> <a href="https://alumni-bridge-production.up.railway.app/">https://alumni-bridge-production.up.railway.app/</a>
+</p>
+
+<p>
 
 ![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.13-6DB33F?style=for-the-badge&logo=springboot)
+![Spring Security](https://img.shields.io/badge/Spring_Security-BCrypt_%26_CSRF-6DB33F?style=for-the-badge&logo=springsecurity)
 ![Spring MVC](https://img.shields.io/badge/Spring_MVC-Framework-success?style=for-the-badge)
 ![Hibernate](https://img.shields.io/badge/Hibernate-JPA-59666C?style=for-the-badge&logo=hibernate)
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-Template-005F0F?style=for-the-badge&logo=thymeleaf)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-Frontend-7952B3?style=for-the-badge&logo=bootstrap)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions)
 ![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git)
 ![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)
 
@@ -26,13 +33,13 @@ A modern <b>Spring Boot</b> web application designed to bridge the gap between s
 
 ### 👨‍💻 Developed By
 
-## **Gurindapalli Yaswanth Varma**
+## **Nagaratnakar Mandadi**
 
 ### Java Full Stack Developer
 
-📧 **Email:** yashvarmagurindapalli@gmail.com
+📧 **Email:** nagaratnakarmandadi@gmail.com
 
-🔗 **GitHub:** https://github.com/Yash8127
+🔗 **GitHub:** https://github.com/nagaratnakarmandadi
 
 </div>
 
@@ -50,21 +57,21 @@ The system follows the Spring Boot MVC architecture with a layered design consis
 
 # ✨ Key Features
 
-## 🔐 Authentication
+## 🔐 Authentication & Account Recovery
 
-- Secure User Registration
-- Secure Login
-- Session Management
-- Role-Based Authentication
-- Admin Login
-- Student/Alumni Login
+- Secure User Registration (Student & Alumni roles)
+- Secure Login with BCrypt Password Hashing
+- Email Verification & Password Reset via Brevo HTTPS Transactional Email API
+- In-Memory Rate Limiting (Login, Registration & Messaging)
+- Session Management & CSRF Protection
+- Role-Based Access Control (Admin, Alumni, Student)
 
 ---
 
 ## 👨‍🎓 Alumni Directory
 
 - View Alumni Profiles
-- Search Alumni
+- Multi-Field Search (Keywords, Role, Company, Skills, Batch Year, Mentorship)
 - Professional Networking
 - Profile Details
 - Alumni Information Management
@@ -73,11 +80,11 @@ The system follows the Spring Boot MVC architecture with a layered design consis
 
 ## 💼 Job Portal
 
-- Browse Jobs
-- Apply for Jobs
-- Post Jobs
-- Manage Job Listings
-- Application Tracking
+- Browse Jobs & Detailed Job Listings
+- Apply for Jobs with Resume Upload (PDF, DOC, DOCX)
+- Secure Resume Download Authorization
+- Post Jobs & Manage Job Listings
+- Application Tracking & Applicant Review
 
 ---
 
@@ -86,16 +93,16 @@ The system follows the Spring Boot MVC architecture with a layered design consis
 - Create Events
 - Register for Events
 - View Upcoming Events
-- Event Administration
+- Event Administration & Attendee Management
 - Event Registration Management
 
 ---
 
 ## 💬 Messaging Module
 
-- Send Messages
-- Receive Messages
-- Inbox Management
+- Real-Time Async Chat (Fetch API Polling & Unread Indicators)
+- Send & Receive Messages
+- Inbox & Conversation Management
 - Alumni & Student Communication
 
 ---
@@ -105,17 +112,17 @@ The system follows the Spring Boot MVC architecture with a layered design consis
 - Personal Information
 - Education Details
 - Company Information
-- Skills
+- Skills & Mentorship Availability
 - Experience
-- Profile Picture
+- Profile Picture Upload (with Extension & Size Validation)
 - Update Profile
 
 ---
 
 ## 👨‍💼 Admin Dashboard
 
-- Dashboard Analytics
-- User Management
+- Dashboard Analytics & Health Monitoring (Spring Boot Actuator)
+- User Management (Block/Unblock & Delete)
 - Job Management
 - Event Management
 - Application Management
@@ -127,17 +134,19 @@ The system follows the Spring Boot MVC architecture with a layered design consis
 
 | Category | Technologies |
 |----------|--------------|
-| Programming Language | Java 21 |
-| Backend Framework | Spring Boot |
-| MVC Framework | Spring MVC |
+| Programming Language | Java 21 (Eclipse Temurin) |
+| Backend Framework | Spring Boot 3.5.13 |
+| MVC & REST | Spring MVC, Spring `RestClient` |
+| Security | Spring Security (BCrypt, CSRF, Session Fixation Protection) |
 | ORM Framework | Spring Data JPA (Hibernate) |
+| Validation & Monitoring | Jakarta Bean Validation, Spring Boot Actuator |
 | Template Engine | Thymeleaf |
-| Frontend | HTML5, CSS3, Bootstrap, JavaScript |
-| Database | MySQL |
-| Build Tool | Maven |
-| IDE | Eclipse IDE |
-| Version Control | Git |
-| Repository | GitHub |
+| Frontend | HTML5, CSS3, Bootstrap 5.3, Vanilla JavaScript (Fetch API) |
+| Database | MySQL 8 (Production/Local), H2 (Testing) |
+| Transactional Email | Brevo HTTPS Email API |
+| Testing | JUnit 5, Spring Boot Test, Spring Security Test, MockMvc |
+| Build & DevOps | Maven (Wrapper), Docker & Docker Compose, GitHub Actions CI/CD, GHCR, Railway |
+| Version Control | Git & GitHub |
 
 ---
 
@@ -167,29 +176,31 @@ The system follows the Spring Boot MVC architecture with a layered design consis
 # 📂 Project Structure
 
 ```
-AlumniBridge
-│
-├── src
-│   ├── main
-│   │
-│   ├── java
-│   │   └── com.alumnibridge
-│   │       ├── config
-│   │       ├── controller
-│   │       ├── dto
-│   │       ├── entity
-│   │       ├── repository
-│   │       └── service
-│   │
-│   └── resources
-│       ├── static
-│       ├── templates
-│       └── application.properties
-│
-├── screenshots
-│
-├── pom.xml
-│
+AlumniBridge-project
+├── .github/workflows/ci-cd.yml
+├── Alumni-Bridge/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/yaswanth/Alumni_Bridge/
+│   │   │   │   ├── config/
+│   │   │   │   ├── controller/
+│   │   │   │   ├── dto/
+│   │   │   │   ├── entity/
+│   │   │   │   ├── repository/
+│   │   │   │   └── service/
+│   │   │   │       ├── email/
+│   │   │   │       ├── ratelimit/
+│   │   │   │       └── storage/
+│   │   │   └── resources/
+│   │   │       ├── static/
+│   │   │       ├── templates/
+│   │   │       └── application.properties
+│   │   └── test/
+│   ├── docs/
+│   ├── screenshots/
+│   ├── Dockerfile
+│   ├── compose.yaml
+│   └── pom.xml
 └── README.md
 ```
 
@@ -269,46 +280,51 @@ The controller layer handles all incoming HTTP requests and coordinates between 
 
 ## ⚙️ Service Layer
 
-The service layer contains the business logic of the application.
+The service layer contains the business logic and integrations of the application:
 
-Examples include:
-
-- User Authentication
-- Job Management
-- Event Registration
-- Alumni Search
-- Profile Management
-- Messaging Services
+- `UserService` — User registration, login, and BCrypt password verification
+- `AccountRecoveryService` — Email verification and password reset token workflows
+- `BrevoEmailClient` / `EmailServiceImpl` — Transactional email delivery via Brevo HTTPS API
+- `RateLimiterService` — In-memory sliding-window rate limiting
+- `LocalStorageServiceImpl` — Profile picture and resume file storage
+- `JobService` / `ApplicationService` — Job listings and candidate applications
+- `EventService` — Event creation and registration management
+- `ProfileService` — User profile management
+- `MessageService` — Peer-to-peer messaging and unread tracking
 
 ---
 
 ## 🗄 Repository Layer
 
-Spring Data JPA repositories responsible for database operations.
+Spring Data JPA repositories responsible for database operations:
 
-- UserRepository
-- ProfileRepository
-- JobRepository
-- EventRepository
-- ApplicationRepository
-- EventRegistrationRepository
-- MessageRepository
+- `UserRepository`
+- `ProfileRepository`
+- `JobRepository`
+- `EventRepository`
+- `ApplicationRepository`
+- `EventRegistrationRepository`
+- `MessageRepository`
+- `EmailVerificationTokenRepository`
+- `PasswordResetTokenRepository`
 
 ---
 
 ## 📦 Entity Layer
 
-The project uses JPA entities mapped with MySQL tables.
+The project uses JPA entities mapped with MySQL tables:
 
 | Entity | Description |
 |---------|-------------|
-| User | User authentication details |
-| Profile | User profile information |
-| Job | Job postings |
-| Application | Job applications |
-| Event | Event information |
-| EventRegistration | Event registrations |
-| Message | Messaging between users |
+| `User` | User authentication and role details |
+| `Profile` | User profile, skills, and mentorship info |
+| `Job` | Job postings |
+| `Application` | Job applications and resume references |
+| `Event` | Event information |
+| `EventRegistration` | Event registrations |
+| `Message` | Messaging between users |
+| `EmailVerificationToken` | Expiring tokens for account verification |
+| `PasswordResetToken` | Expiring tokens for password recovery |
 
 ---
 
@@ -318,13 +334,15 @@ The application uses **MySQL** as the relational database.
 
 Main tables include:
 
-- users
-- profiles
-- jobs
-- applications
-- events
-- event_registrations
-- messages
+- `users`
+- `profiles`
+- `jobs`
+- `applications`
+- `events`
+- `event_registrations`
+- `messages`
+- `email_verification_token`
+- `password_reset_token`
 
 Spring Data JPA (Hibernate) is used for ORM and database interaction.
 
@@ -335,9 +353,8 @@ Spring Data JPA (Hibernate) is used for ORM and database interaction.
 ## Prerequisites
 
 - Java 21
-- Maven
-- MySQL
-- Eclipse IDE
+- Maven (or included Maven Wrapper `mvnw` / `mvnw.cmd`)
+- MySQL 8+ (or Docker & Docker Compose)
 - Git
 
 ---
@@ -345,61 +362,50 @@ Spring Data JPA (Hibernate) is used for ORM and database interaction.
 ## Clone Repository
 
 ```bash
-git clone https://github.com/Yash8127/AlumniBridge.git
+git clone https://github.com/nagaratnakarmandadi/Alumni-Bridge.git
+cd Alumni-Bridge/Alumni-Bridge
 ```
-
----
-
-## Import Project
-
-Open Eclipse
-
-↓
-
-Import Existing Maven Project
-
-↓
-
-Select AlumniBridge
-
-↓
-
-Finish
 
 ---
 
 ## Configure Database
 
-Create a MySQL database.
-
-Example:
+Create a MySQL database:
 
 ```sql
-CREATE DATABASE alumnibridge_db;
+CREATE DATABASE alumni_db;
 ```
 
-Update your **application.properties**
+Configure environment variables (or update `src/main/resources/application.properties`):
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/alumnibridge_db
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
+spring.datasource.url=${MYSQL_JDBC_URL:jdbc:mysql://localhost:3306/alumni_db}
+spring.datasource.username=${MYSQLUSER:root}
+spring.datasource.password=${MYSQLPASSWORD:root}
 ```
+
+*(Optional)* Configure `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, and `BREVO_SENDER_NAME` in `.env` to send live verification and password-reset emails via Brevo.
 
 ---
 
 ## Run Application
 
-Run
+### Option 1: Maven Wrapper
 
-```
-AlumniBridgeApplication.java
+```bash
+./mvnw spring-boot:run
 ```
 
-Open
+### Option 2: Docker Compose
 
+```bash
+docker compose up --build
 ```
-http://localhost:8080
+
+Open in browser:
+
+```text
+http://localhost:8127
 ```
 
 ---
@@ -573,12 +579,14 @@ Display them in the README using:
 
 # 🔒 Security Features
 
-- Session Management
-- Role-Based Authentication
-- Input Validation
-- JPA Repository Security
-- MVC Architecture
-- Layered Design
+- **BCrypt Password Hashing** (`BCryptPasswordEncoder`)
+- **CSRF Protection** (`CookieCsrfTokenRepository`)
+- **Rate Limiting** (`RateLimiterService` for login, registration, and messaging)
+- **Session Security** (`HttpOnly`, `SameSite=Lax`, configurable `Secure` cookie, and session fixation migration)
+- **Role-Based Access Control** & active blocked-user checks (`AuthInterceptor`)
+- **Expiring Token Workflows** for Email Verification and Password Reset
+- **File Upload Validation** (extension whitelist and size limits for avatars and resumes)
+- **Input Validation & Parameterized JPA Queries**
 
 ---
 
@@ -586,18 +594,15 @@ Display them in the README using:
 
 This project helped me strengthen my practical knowledge in:
 
-- Spring Boot Development
-- MVC Architecture
-- Spring Data JPA
-- Hibernate ORM
+- Spring Boot & Spring Security Development
+- MVC & Layered Architecture
+- Spring Data JPA & Hibernate ORM
 - MySQL Database Design
-- Thymeleaf Template Engine
-- Bootstrap UI Development
-- JavaScript Integration
+- Thymeleaf Template Engine & Bootstrap UI
+- Async JavaScript (`fetch`) Integration
+- Automated Testing (JUnit 5, MockMvc, H2)
+- Docker Containerization & GitHub Actions CI/CD
 - Git & GitHub
-- Software Project Structure
-- CRUD Operations
-- Authentication & Authorization
 
 ---
 # 🚀 Future Enhancements
@@ -606,19 +611,11 @@ Although AlumniBridge already provides a comprehensive platform for students and
 
 ### Planned Features
 
-- 📧 Email Notifications
-- 🔑 Forgot Password & Password Reset
-- 📱 Fully Responsive Mobile Design
-- 📄 Resume Upload & Download
-- 🔍 Advanced Search & Filters
-- 📊 Admin Analytics Dashboard
-- 📈 User Activity Reports
-- 🌐 REST API Integration
-- ☁ Cloud Deployment (AWS / Azure / Render)
-- 🐳 Docker Support
-- 🔔 Real-Time Notifications
-- 💬 Real-Time Chat using WebSocket
-- 📹 Alumni Mentorship Sessions
+- ☁️ Cloud Object Storage (AWS S3 / Cloudflare R2) for Resumes & Avatars
+- 📈 User Activity Reports & Advanced Admin Analytics Charts
+- 🔔 Real-Time Push Notifications
+- 💬 WebSocket-Based Instant Chat
+- 📹 Alumni Mentorship Session Scheduling
 - 🎓 Alumni Success Stories
 - 📅 Calendar Integration
 
@@ -626,25 +623,23 @@ Although AlumniBridge already provides a comprehensive platform for students and
 
 # 📊 Project Highlights
 
-✅ Developed using **Java 21** and **Spring Boot**
+✅ Developed using **Java 21** and **Spring Boot 3.5.13**
 
-✅ Implemented **Spring MVC Architecture**
+✅ Implemented **Spring MVC Layered Architecture**
 
-✅ Utilized **Spring Data JPA (Hibernate)** for database operations
+✅ Secured with **Spring Security (BCrypt, CSRF, Rate Limiting, Session Protection)**
 
-✅ Responsive user interface built with **Bootstrap**
+✅ Utilized **Spring Data JPA (Hibernate)** with **MySQL**
 
-✅ Secure **Role-Based Authentication**
+✅ Integrated **Brevo HTTPS Email API** for verification and password recovery
 
-✅ Clean layered architecture
+✅ Supports **Resume & Avatar Uploads** with type/size validation
 
-✅ Modular and scalable codebase
+✅ Automated testing with **JUnit 5, Spring Security Test & H2**
 
-✅ Dynamic web pages using **Thymeleaf**
+✅ Containerized with **Multi-Stage Docker & Docker Compose**
 
-✅ Real-world CRUD operations
-
-✅ Git version control with GitHub
+✅ Automated **GitHub Actions CI/CD** pipeline (Build/Test → GHCR → Railway)
 
 ---
 
@@ -741,7 +736,7 @@ If you have ideas for improving AlumniBridge:
 
 # 👨‍💻 About the Developer
 
-## Gurindapalli Yaswanth Varma
+## Nagaratnakar Mandadi
 
 **Java Full Stack Developer**
 
@@ -762,19 +757,13 @@ Passionate about building scalable, secure, and user-friendly web applications u
 
 📧 **Email**
 
-yashvarmagurindapalli@gmail.com
+nagaratnakarmandadi@gmail.com
 
 ---
 
 💻 **GitHub**
 
-https://github.com/Yash8127
-
----
-
-💼 **LinkedIn**
-
-https://www.linkedin.com/in/yaswanth-gurindapalli-87734625b/
+https://github.com/nagaratnakarmandadi
 
 ---
 
@@ -815,6 +804,6 @@ Special thanks to:
 
 **Happy Coding! 🚀**
 
-Developed with ❤️ by **Gurindapalli Yaswanth Varma**
+Developed with ❤️ by **Nagaratnakar Mandadi**
 
 </div>
