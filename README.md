@@ -767,6 +767,12 @@ https://github.com/nagaratnakarmandadi
 
 ---
 
+💼 **LinkedIn**
+
+https://www.linkedin.com/in/nagaratnakar-mandadi/
+
+---
+
 # ⭐ Support
 
 If you found this project useful, please consider giving it a **⭐ Star** on GitHub.
