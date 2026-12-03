@@ -47,3 +47,24 @@ For a 512 MB Container (Free Tier Cloud Budget):
 - **Metaspace & Native Memory:** ~100 MB
 - **Buffer & OS Cache:** ~29 MB
 - **Conclusion:** Fits safely within a 512 MB cgroup without triggering Linux `OOMKilled`.
+
+---
+
+## 5. CI/CD Pipeline (GitHub Actions + GHCR + Railway)
+
+The workflow is defined in `.github/workflows/ci-cd.yml` and runs automatically on pushes/PRs to `master` (or `main`), as well as manually via `workflow_dispatch`.
+
+### Pipeline Stages
+1. **`ci` (`Build, Test & Verify Docker`):** Sets up JDK 21, runs `./mvnw -B clean verify` inside `Alumni-Bridge/`, uploads Surefire reports, and verifies the `Dockerfile` builds cleanly.
+2. **`publish` (`Publish Image to GHCR`):** Runs on pushes to `master`/`main` after `ci` succeeds; builds and pushes the container image to `ghcr.io/<owner>/<repo>` (`latest` and `sha-<commit>`). Uses GitHub's built-in `GITHUB_TOKEN`.
+3. **`deploy` (`Deploy to Railway`):** Runs after `publish`; installs `@railway/cli` and deploys `Alumni-Bridge/` via `railway up --detach`.
+
+### Required GitHub Repository Secrets
+Configure these in **GitHub Repository → Settings → Secrets and variables → Actions**:
+
+| Secret Name | Required? | Where to get it |
+|---|---|---|
+| `RAILWAY_TOKEN` | **Required for deploy** | Railway Project → **Settings → Tokens** (Project Token). |
+| `RAILWAY_SERVICE` | Optional (Recommended if multiple services exist) | The Railway service name or service ID (e.g., `alumni-bridge`). |
+
+> **Note:** Disable Railway's built-in "Auto-deploy on push" in your Railway service settings (or enable **Wait for CI**) if you want deployments to happen strictly through the GitHub Actions pipeline after tests pass.

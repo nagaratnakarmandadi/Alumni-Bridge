@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlumniBridge Redesign Proposal | Admin Application Oversight</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --brand-950: #020617;
+            --brand-900: #0F172A;
+            --brand-800: #1E293B;
+            --primary-600: #2563EB;
+            --primary-500: #3B82F6;
+            --primary-50: #EFF6FF;
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --border-subtle: #E2E8F0;
+            --border-muted: #CBD5E1;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* PROTOTYPE CONTROL BAR */
+        .prototype-banner {
+            background: #1E293B;
+            color: #E2E8F0;
+            padding: 8px 24px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .prototype-badge {
+            background: #2563EB;
+            color: white;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .prototype-toggle-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .prototype-toggle-btn:hover {
+            background: #2563EB;
+        }
+
+        /* ADMIN NAVBAR */
+        .admin-nav {
+            background: var(--brand-900);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+        .brand-icon-box {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #2563EB, #38BDF8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .admin-badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38BDF8;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin-left: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+        .nav-link {
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+        .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .nav-link.active i {
+            color: #38BDF8;
+        }
+
+        .user-dock {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .btn-exit-panel {
+            color: #CBD5E1;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-exit-panel:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+        }
+        .admin-avatar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #2563EB;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-container {
+            max-width: 1320px;
+            margin: 32px auto;
+            padding: 0 24px;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .page-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+            box-shadow: var(--shadow-xs);
+        }
+        .btn-primary:hover {
+            background: #1D4ED8;
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: white;
+            border-color: var(--border-subtle);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-xs);
+        }
+        .btn-secondary:hover {
+            background: #F1F5F9;
+            border-color: var(--border-muted);
+        }
+
+        /* KPI METRIC CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-xs);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kpi-card:hover {
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .kpi-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .icon-blue { background: #EFF6FF; color: #2563EB; }
+        .icon-amber { background: #FFFBEB; color: #D97706; }
+        .icon-purple { background: #FAF5FF; color: #9333EA; }
+        .icon-emerald { background: #ECFDF5; color: #059669; }
+        .kpi-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .kpi-subtext {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .trend-up { color: #059669; font-weight: 600; }
+
+        /* FILTER & SEARCH BAR */
+        .table-filter-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px 10px 0 0;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .search-input-wrapper {
+            position: relative;
+            flex-grow: 1;
+            max-width: 360px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .form-control {
+            width: 100%;
+            height: 38px;
+            padding: 8px 12px 8px 36px;
+            font-size: 13.5px;
+            border-radius: 6px;
+            border: 1px solid var(--border-muted);
+            background: white;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.15s;
+        }
+        .form-control:focus {
+            border-color: var(--primary-600);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .filter-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .form-select {
+            height: 38px;
+            padding: 6px 28px 6px 12px;
+            font-size: 13px;
+            border-radius: 6px;
+            border: 1px solid var(--border-muted);
+            background: white;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* DATA TABLE CONTAINER */
+        .table-wrapper {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            text-align: left;
+        }
+        .data-table thead {
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .data-table th {
+            padding: 12px 20px;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+        .data-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #F1F5F9;
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+        .data-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* APPLICANT CELL COMPONENT */
+        .applicant-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .applicant-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            color: #334155;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .applicant-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .applicant-email {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* JOB TITLE PILL */
+        .job-title-pill {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .job-company {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* STATUS BADGES */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        .status-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .status-pending {
+            background: #FFFBEB;
+            color: #B45309;
+            border: 1px solid #FDE68A;
+        }
+        .status-pending::before { background: #D97706; }
+
+        .status-shortlisted {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
+        .status-shortlisted::before { background: #2563EB; }
+
+        .status-accepted {
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+        }
+        .status-accepted::before { background: #10B981; }
+
+        .status-rejected {
+            background: #FEF2F2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+        }
+        .status-rejected::before { background: #EF4444; }
+
+        /* RESUME LINK PILL */
+        .btn-resume {
+            color: var(--primary-600);
+            background: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.15s;
+        }
+        .btn-resume:hover {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+
+        /* EMPTY STATE PATTERN */
+        .empty-state-box {
+            padding: 64px 24px;
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-xs);
+        }
+        .empty-icon-circle {
+            width: 64px;
+            height: 64px;
+            background: #F1F5F9;
+            color: #64748B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 16px;
+            border: 1px solid #E2E8F0;
+        }
+        .empty-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        .empty-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 440px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        /* ACCESSIBLE HIGH-CONTRAST FOOTER */
+        .app-footer {
+            background: var(--brand-900);
+            color: #94A3B8;
+            border-top: 1px solid #1E293B;
+            margin-top: auto;
+            padding: 48px 0 24px;
+            font-size: 13.5px;
+        }
+        .footer-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.2fr 1.2fr;
+            gap: 36px;
+            margin-bottom: 40px;
+        }
+        .footer-brand h4 {
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .footer-brand p {
+            color: #94A3B8;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .footer-heading {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.2px;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .footer-links a:hover {
+            color: #38BDF8;
+        }
+        .footer-bottom {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px 24px 0;
+            border-top: 1px solid #1E293B;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+        }
+        .developer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #E2E8F0;
+        }
+        .developer-link {
+            color: #38BDF8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* PAGINATION */
+        .table-pagination {
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .pagination-buttons {
+            display: flex;
+            gap: 6px;
+        }
+        .btn-page {
+            padding: 4px 10px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            background: white;
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-page.active {
+            background: var(--primary-600);
+            color: white;
+            border-color: var(--primary-600);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .page-header { flex-direction: column; gap: 12px; }
+            .table-filter-bar { flex-direction: column; align-items: stretch; }
+            .search-input-wrapper { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PROTOTYPE CONTROLS (Demonstrates both Populated and Empty states) -->
+    <div class="prototype-banner">
+        <div>
+            <span class="prototype-badge">UI/UX Redesign Proposal</span>
+            <span style="margin-left: 8px;">Screen #26: Platform-wide Job Applications Oversight (Desktop)</span>
+        </div>
+        <div>
+            <button class="prototype-toggle-btn" onclick="toggleState()">
+                <i class="bi bi-arrow-repeat"></i> Toggle Populated / Empty State
+            </button>
+        </div>
+    </div>
+
+    <!-- MODERN ENTERPRISE ADMIN NAVBAR -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <div class="brand-icon-box">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <span>AlumniBridge</span>
+                <span class="admin-badge">Admin Suite</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link"><i class="bi bi-grid-1x2"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-link"><i class="bi bi-people"></i> Users</a></li>
+                <li><a href="#" class="nav-link"><i class="bi bi-briefcase"></i> Jobs</a></li>
+                <li><a href="#" class="nav-link"><i class="bi bi-calendar-event"></i> Events</a></li>
+                <li><a href="#" class="nav-link active"><i class="bi bi-file-earmark-text"></i> Applications</a></li>
+            </ul>
+
+            <div class="user-dock">
+                <a href="#" class="btn-exit-panel"><i class="bi bi-box-arrow-up-right"></i> User Portal</a>
+                <div class="admin-avatar-btn" title="Logged in as System Admin">A</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="main-container">
+
+        <!-- BREADCRUMBS & HEADING -->
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">
+                    <i class="bi bi-file-earmark-text text-primary"></i> Application Oversight
+                </h1>
+                <p class="page-subtitle">Platform-wide candidate submission pipeline, resume screening, and hiring decisions.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary"><i class="bi bi-download"></i> Export CSV</button>
+                <button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Post Opportunity</button>
+            </div>
+        </div>
+
+        <!-- 4 EXECUTIVE KPI SUMMARY CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-title">Total Submitted</span>
+                    <div class="kpi-icon icon-blue"><i class="bi bi-inbox-fill"></i></div>
+                </div>
+                <div class="kpi-value" id="kpi-total">142</div>
+                <div class="kpi-subtext"><span class="trend-up">+14%</span> vs prior month</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-title">Pending Review</span>
+                    <div class="kpi-icon icon-amber"><i class="bi bi-clock-history"></i></div>
+                </div>
+                <div class="kpi-value" id="kpi-pending">38</div>
+                <div class="kpi-subtext">Requires alumnus triage</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-title">Shortlisted</span>
+                    <div class="kpi-icon icon-purple"><i class="bi bi-star-fill"></i></div>
+                </div>
+                <div class="kpi-value" id="kpi-shortlisted">64</div>
+                <div class="kpi-subtext">Interview stage active</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-top">
+                    <span class="kpi-title">Accepted / Hired</span>
+                    <div class="kpi-icon icon-emerald"><i class="bi bi-check-circle-fill"></i></div>
+                </div>
+                <div class="kpi-value" id="kpi-accepted">40</div>
+                <div class="kpi-subtext">28.1% acceptance rate</div>
+            </div>
+        </div>
+
+        <!-- POPULATED STATE CONTAINER -->
+        <div id="populated-view">
+            <!-- SEARCH & FILTER BAR -->
+            <div class="table-filter-bar">
+                <div class="search-input-wrapper">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="form-control" placeholder="Search by job title, applicant or company...">
+                </div>
+                <div class="filter-controls">
+                    <select class="form-select">
+                        <option value="">All Application Statuses</option>
+                        <option value="PENDING">Pending Review</option>
+                        <option value="SHORTLISTED">Shortlisted</option>
+                        <option value="ACCEPTED">Accepted</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+
+                    <select class="form-select">
+                        <option value="">All Posting Companies</option>
+                        <option value="Google">Google</option>
+                        <option value="Microsoft">Microsoft</option>
+                        <option value="Amazon">Amazon</option>
+                        <option value="Razorpay">Razorpay</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- DATA TABLE -->
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Job Role & Company</th>
+                            <th>Applicant Details</th>
+                            <th>Applied Date</th>
+                            <th>Resume / Dossier</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="job-title-pill">Software Engineer (Backend)</div>
+                                <div class="job-company"><i class="bi bi-building"></i> Google • Hyderabad</div>
+                            </td>
+                            <td>
+                                <div class="applicant-cell">
+                                    <div class="applicant-avatar">AS</div>
+                                    <div>
+                                        <div class="applicant-name">Aarav Sharma</div>
+                                        <div class="applicant-email">aarav.sharma@college.edu</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Nov 27, 2026</td>
+                            <td>
+                                <a href="#" class="btn-resume"><i class="bi bi-file-earmark-pdf"></i> View PDF</a>
+                            </td>
+                            <td>
+                                <span class="status-badge status-shortlisted">SHORTLISTED</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px;"><i class="bi bi-three-dots"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="job-title-pill">Data Analyst Intern</div>
+                                <div class="job-company"><i class="bi bi-building"></i> Microsoft • Bengaluru</div>
+                            </td>
+                            <td>
+                                <div class="applicant-cell">
+                                    <div class="applicant-avatar" style="background:#FEF3C7; color:#B45309;">PV</div>
+                                    <div>
+                                        <div class="applicant-name">Pooja Verma</div>
+                                        <div class="applicant-email">p.verma@college.edu</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Nov 26, 2026</td>
+                            <td>
+                                <a href="#" class="btn-resume"><i class="bi bi-file-earmark-pdf"></i> View PDF</a>
+                            </td>
+                            <td>
+                                <span class="status-badge status-accepted">ACCEPTED</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px;"><i class="bi bi-three-dots"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="job-title-pill">Cloud Operations Trainee</div>
+                                <div class="job-company"><i class="bi bi-building"></i> Amazon Web Services • Mumbai</div>
+                            </td>
+                            <td>
+                                <div class="applicant-cell">
+                                    <div class="applicant-avatar" style="background:#E0E7FF; color:#4338CA;">RK</div>
+                                    <div>
+                                        <div class="applicant-name">Rohan Kulkarni</div>
+                                        <div class="applicant-email">rohan.k@college.edu</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Nov 28, 2026</td>
+                            <td>
+                                <a href="#" class="btn-resume"><i class="bi bi-file-earmark-pdf"></i> View PDF</a>
+                            </td>
+                            <td>
+                                <span class="status-badge status-pending">PENDING</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px;"><i class="bi bi-three-dots"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="job-title-pill">Frontend Engineer</div>
+                                <div class="job-company"><i class="bi bi-building"></i> Razorpay • Remote</div>
+                            </td>
+                            <td>
+                                <div class="applicant-cell">
+                                    <div class="applicant-avatar" style="background:#FCE7F3; color:#BE185D;">SN</div>
+                                    <div>
+                                        <div class="applicant-name">Sneha Nair</div>
+                                        <div class="applicant-email">sneha.nair@college.edu</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Nov 24, 2026</td>
+                            <td>
+                                <a href="#" class="btn-resume"><i class="bi bi-file-earmark-pdf"></i> View PDF</a>
+                            </td>
+                            <td>
+                                <span class="status-badge status-rejected">REJECTED</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 12px;"><i class="bi bi-three-dots"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="table-pagination">
+                    <span>Showing 1 to 4 of 142 applications</span>
+                    <div class="pagination-buttons">
+                        <button class="btn-page active">1</button>
+                        <button class="btn-page">2</button>
+                        <button class="btn-page">3</button>
+                        <button class="btn-page">Next &rsaquo;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMPTY STATE CONTAINER (Hidden by default, toggleable for review) -->
+        <div id="empty-view" style="display: none;">
+            <div class="empty-state-box">
+                <div class="empty-icon-circle">
+                    <i class="bi bi-inbox"></i>
+                </div>
+                <h3 class="empty-title">No applications submitted yet</h3>
+                <p class="empty-desc">
+                    When collegiate students and recent graduates apply to opportunities posted by alumni, their applications and resumes will appear here for administrative oversight.
+                </p>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <a href="#" class="btn btn-secondary"><i class="bi bi-briefcase"></i> View Active Job Postings</a>
+                    <a href="#" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Post a New Job Opportunity</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- HIGH-CONTRAST ACCESSIBLE INSTITUTIONAL FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h4><i class="bi bi-mortarboard-fill text-primary"></i> AlumniBridge</h4>
+                <p>The accredited collegiate alumni engagement and career network connecting students, faculty, and graduates for career advancement and mentorship.</p>
+                <span style="font-size: 11.5px; color: #64748B;">Official Collegiate Alumni Relations Cell</span>
+            </div>
+
+            <div>
+                <h5 class="footer-heading">Platform Links</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Alumni Directory</a></li>
+                    <li><a href="#">Career Opportunities</a></li>
+                    <li><a href="#">Campus Events</a></li>
+                    <li><a href="#">Mentorship Hub</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="footer-heading">Collegiate Support</h5>
+                <ul class="footer-links">
+                    <li><a href="#">Career Development Cell</a></li>
+                    <li><a href="#">Department Coordinators</a></li>
+                    <li><a href="#">Institutional Verification</a></li>
+                    <li><a href="#">Trust & Safety Policy</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="footer-heading">Contact & Helpdesk</h5>
+                <p style="color: #CBD5E1; margin-bottom: 8px;"><i class="bi bi-envelope text-primary me-2"></i> support@alumnibridge.com</p>
+                <p style="color: #94A3B8; margin-bottom: 16px;"><i class="bi bi-geo-alt text-danger me-2"></i> Campus Administration Building, India</p>
+                <a href="#" class="btn btn-secondary" style="font-size: 12px; padding: 6px 12px; background: rgba(255,255,255,0.08); color: white; border-color: rgba(255,255,255,0.15);">
+                    <i class="bi bi-shield-check me-1"></i> Admin Helpdesk
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 AlumniBridge. All rights reserved. Accredited Collegiate Network.</span>
+            <div class="developer-badge">
+                <span>Designed & Developed by</span>
+                <a href="#" class="developer-link">Nagaratnakar Mandadi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleState() {
+            const populated = document.getElementById('populated-view');
+            const empty = document.getElementById('empty-view');
+            const total = document.getElementById('kpi-total');
+            const pending = document.getElementById('kpi-pending');
+            const shortlisted = document.getElementById('kpi-shortlisted');
+            const accepted = document.getElementById('kpi-accepted');
+
+            if (populated.style.display === 'none') {
+                populated.style.display = 'block';
+                empty.style.display = 'none';
+                total.textContent = '142';
+                pending.textContent = '38';
+                shortlisted.textContent = '64';
+                accepted.textContent = '40';
+            } else {
+                populated.style.display = 'none';
+                empty.style.display = 'block';
+                total.textContent = '0';
+                pending.textContent = '0';
+                shortlisted.textContent = '0';
+                accepted.textContent = '0';
+            }
+        }
+    </script>
+</body>
+</html>
